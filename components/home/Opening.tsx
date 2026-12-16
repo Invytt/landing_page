@@ -97,10 +97,13 @@ export default function Opening() {
       // the city comes on left to right too, a little out of step
       const city = lights.city.map(([x, y], i) => ({ x, y, at: last + 0.1 + (CITY * (i + ((i * 7) % 5) / 5)) / lights.city.length }));
 
-      let W = 0, H = 0;
+      let W = 0, H = 0, at = [0.5, 0.5];
       const size = () => {
         W = cv.width = window.innerWidth;
         H = cv.height = window.innerHeight;
+        // which part of the frame the page keeps when it has to cut it (object-position)
+        const [x = 50, y = 50] = getComputedStyle(still).objectPosition.split(" ").map(parseFloat);
+        at = [x / 100, y / 100];
       };
       size();
 
@@ -138,7 +141,7 @@ export default function Opening() {
         const box = still.getBoundingClientRect();
         const k = Math.max(box.width / still.naturalWidth, box.height / still.naturalHeight);
         const fw = still.naturalWidth * k, fh = still.naturalHeight * k;
-        const fx = box.left + box.width / 2 - fw / 2, fy = box.top + box.height / 2 - fh / 2;
+        const fx = box.left + (box.width - fw) * at[0], fy = box.top + (box.height - fh) * at[1];
 
         let on = 0;
         const bulbs = lights.bulbs.map(([x, y, r], i) => {
