@@ -1,0 +1,270 @@
+/* What Help, Privacy and Terms add to home.css. */
+
+.iv-doc-top {
+  display: grid;
+  justify-items: center;
+  padding-top: clamp(150px, 13vw, 220px);
+  text-align: center;
+}
+.iv-doc-top .iv-glow {
+  height: 420px;
+}
+.iv-doc-top > :not(.iv-glow) {
+  position: relative;
+}
+.iv-doc-top h1 {
+  font-size: clamp(44px, 5.4vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.iv-doc-sum {
+  max-width: 44ch;
+  margin-top: 18px;
+  font-size: clamp(16px, 1.25vw, 20px);
+  color: rgb(255 255 255 / 0.8);
+  text-wrap: balance;
+}
+.iv-topics a {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 99px;
+  background: #1c1c1d;
+  font-size: 15px;
+  color: rgb(245 245 247 / 0.84);
+  transition: background-color 0.25s, color 0.25s;
+}
+.iv-topics a:hover {
+  color: #fff;
+}
+.iv-topics [aria-current="page"] {
+  background: #fff;
+  color: #0b0b0c;
+}
+.iv-doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 22px;
+  margin-top: 26px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.iv-doc {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 720px);
+  justify-content: space-between;
+  gap: 40px;
+  padding-top: clamp(64px, 6vw, 110px);
+  padding-bottom: clamp(110px, 10vw, 200px);
+}
+.iv-toc details {
+  display: none;
+}
+.iv-toc nav {
+  position: sticky;
+  top: 104px;
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.iv-toc nav::-webkit-scrollbar {
+  display: none;
+}
+.iv-toc a {
+  display: block;
+  padding: 7px 0 7px 16px;
+  border-left: 1px solid var(--hair);
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--mute);
+  transition: color 0.2s, border-color 0.2s;
+}
+.iv-toc a:hover {
+  color: #fff;
+}
+.iv-toc [aria-current] {
+  border-color: var(--red);
+  color: #fff;
+}
+.iv-doc article {
+  font-size: 17px;
+  line-height: 1.66;
+  color: rgb(245 245 247 / 0.8);
+  overflow-wrap: break-word;
+}
+.iv-doc article > p:first-child {
+  font-size: clamp(20px, 1.6vw, 25px);
+  line-height: 1.42;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+.iv-doc article > :is(p, ul, dl) {
+  margin-top: 16px;
+}
+.iv-doc h2 {
+  margin-top: 68px;
+  font-size: clamp(27px, 2.3vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  color: #fff;
+  scroll-margin-top: 104px;
+}
+.iv-doc article > h3 {
+  margin-top: 34px;
+  font-size: 19px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+  color: #fff;
+}
+.iv-doc article > h3 + * {
+  margin-top: 10px;
+}
+.iv-doc strong {
+  font-weight: 500;
+  color: #fff;
+}
+.iv-doc article ul {
+  display: grid;
+  gap: 10px;
+}
+.iv-doc article ul li {
+  position: relative;
+  padding-left: 22px;
+}
+.iv-doc article ul li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0.68em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.iv-doc article a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 4px;
+}
+.iv-doc dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+}
+.iv-doc :is(dt, dd) {
+  padding: 13px 0;
+  border-top: 1px solid var(--hair);
+}
+.iv-doc dt {
+  padding-right: 36px;
+  color: var(--mute);
+}
+.iv-doc dd {
+  color: #fff;
+}
+.iv-doc section .iv-q {
+  border-top: 1px solid var(--hair);
+}
+.iv-doc section h2 + .iv-q {
+  margin-top: 22px;
+}
+.iv-doc section .iv-q:not(:last-child) {
+  border-bottom: 0;
+}
+.iv-doc .iv-q h3 {
+  color: #fff;
+}
+.iv-doc .iv-q p {
+  line-height: 1.62;
+}
+
+/* the foot: black turning to the app's red, as at the top but the other way up */
+.iv-tail {
+  position: relative;
+  padding: 120px max(14px, 1.1vw) 14px;
+  background: linear-gradient(0deg, rgb(122 44 39 / 0.55), rgb(96 34 30 / 0.26) 35%, rgb(69 36 31 / 0.08) 70%, rgb(69 36 31 / 0));
+}
+.iv-tail address {
+  max-width: 48ch;
+  margin: 0 28px 26px;
+  font-style: normal;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.8);
+}
+
+@media (max-width: 1100px) {
+  .iv-doc {
+    grid-template-columns: 1fr;
+    justify-content: stretch;
+    gap: 44px;
+  }
+  .iv-toc nav {
+    display: none;
+  }
+  .iv-toc details {
+    display: block;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 22px;
+    background: #151314;
+  }
+  .iv-toc summary {
+    font-size: 17px;
+  }
+  .iv-toc ol {
+    padding-bottom: 14px;
+  }
+  .iv-toc a {
+    min-height: 44px;
+    padding: 11px 0;
+    border: 0;
+    font-size: 16px;
+  }
+}
+@media (max-width: 767px) {
+  .iv-doc-top {
+    padding-top: 138px;
+  }
+  .iv-doc-top .iv-topics {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-inline: -8px;
+    padding-inline: 0;
+  }
+  .iv-topics a {
+    padding: 0 15px;
+  }
+  .iv-doc article {
+    font-size: 16.5px;
+  }
+  .iv-doc h2 {
+    margin-top: 54px;
+  }
+  .iv-doc dl {
+    grid-template-columns: 1fr;
+  }
+  .iv-doc dt {
+    padding-bottom: 0;
+  }
+  .iv-doc dd {
+    padding-top: 2px;
+    border-top: 0;
+  }
+  .iv-tail {
+    padding-inline: 0;
+    padding-bottom: 0;
+  }
+  .iv-tail address {
+    margin: 0 22px;
+  }
+  .iv-tail .iv-foot {
+    padding-top: 20px;
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+    background: none;
+  }
+}

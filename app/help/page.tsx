@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
+import Fold from "@/components/home/Fold";
 
 export const metadata: Metadata = {
   title: "Help & FAQ",
@@ -13,7 +14,7 @@ const faqs = [
     items: [
       ["How do I sign in?", "Invytt uses your mobile number. Enter it, then enter the six-digit code we send you on WhatsApp."],
       ["I did not get my code.", "The code arrives on WhatsApp, not by SMS. Check that WhatsApp is active on that number, check your signal and country code, wait a few seconds, then tap Resend. If it still does not arrive, email support@invytt.com."],
-      ["How do I edit my profile?", "Go to Profile → Edit profile. You can change your first and last name, profile photo, cover image, bio, pronouns, date of birth, city, email, phone number, Instagram and LinkedIn, and your profile style."],
+      ["How do I edit my profile?", "Go to Profile → Edit profile. You can change your first and last name, username, profile photo, cover image, bio, pronouns, date of birth, city, email, phone number, Instagram and LinkedIn, and your profile style."],
       ["How do I delete my account?", "Go to Profile → Account & support → Delete account. Your account is deleted right away, together with your profile, the events you host, and the photos and media you shared. This cannot be undone."],
     ],
   },
@@ -77,10 +78,9 @@ export default function HelpPage() {
         <section key={section.title}>
           <h2>{section.title}</h2>
           {section.items.map(([question, answer]) => (
-            <div key={question}>
-              <h3>{question}</h3>
+            <Fold key={question} head={<h3>{question}</h3>}>
               <p>{answer}</p>
-            </div>
+            </Fold>
           ))}
         </section>
       ))}

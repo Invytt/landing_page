@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Invites, RSVPs, AI supply planning, cost-splitting and live party games, all in one app. Built for the everyday host in India.",
     start_url: "/",
     display: "standalone",
-    background_color: "#1F0B0C",
-    theme_color: "#1F0B0C",
+    background_color: "#0a0a0a",
+    theme_color: "#0a0a0a",
     lang: "en-IN",
     categories: ["lifestyle", "productivity", "events"],
     icons: [

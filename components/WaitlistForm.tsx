@@ -1,11 +1,10 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
-import { INVALID_EMAIL_MESSAGE, isEmail, subscribe } from "@/lib/waitlist";
-import { markJoined, useJoined } from "@/lib/waitlist-joined";
+import { useId } from "react";
+import { useWaitlist, type SubmitState } from "@/lib/use-waitlist";
 import { cn } from "@/lib/utils";
 
-export type SubmitState = "idle" | "loading" | "success" | "duplicate" | "invalid" | "error";
+export type { SubmitState };
 
 const BUTTON_LABEL: Record<SubmitState | "joined", string> = {
   idle: "Get early access",
@@ -39,41 +38,12 @@ export default function WaitlistForm({
 }) {
   const id = useId();
   const statusId = `${id}-status`;
-  const input = useRef<HTMLInputElement>(null);
-  const [email, setEmail] = useState("");
-  const [state, setState] = useState<SubmitState>("idle");
-  const [message, setMessage] = useState("");
-  const joinedElsewhere = useJoined() && (state === "idle" || state === "invalid" || state === "error");
-  const shown = joinedElsewhere ? "joined" : state;
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (state === "loading" || state === "success" || joinedElsewhere) return;
-    if (!isEmail(email)) {
-      setState("invalid");
-      setMessage(INVALID_EMAIL_MESSAGE);
-      onState?.("invalid");
-      input.current?.focus();
-      return;
-    }
-    setState("loading");
-    setMessage("");
-    const result = await subscribe(
-      email,
-      process.env.NEXT_PUBLIC_SUBSCRIBE_URL as string,
-    );
-    setState(result.state);
-    setMessage(result.message);
-    if (result.state === "success" || result.state === "duplicate") markJoined();
-    onState?.(result.state);
-  };
-
-  const disabled = state === "loading" || state === "success" || joinedElsewhere;
+  const { input, email, change, submit, state, shown, message, disabled } = useWaitlist(onState);
 
   return (
     <div id={wrapperId} className={className}>
       <form
-        onSubmit={handleSubmit}
+        onSubmit={submit}
         className={cn(
           "flex w-full flex-col gap-2 rounded-[28px] border-2 border-ink bg-white p-1.5 sm:flex-row sm:items-center sm:rounded-full sm:pl-5",
         )}
@@ -87,14 +57,7 @@ export default function WaitlistForm({
           required
           ref={input}
           value={email}
-          onChange={(e) => {
-            setEmail(e.target.value);
-            // editing is the fix: drop the complaint until the next submit
-            if (state === "invalid") {
-              setState("idle");
-              setMessage("");
-            }
-          }}
+          onChange={(e) => change(e.target.value)}
           disabled={disabled}
           aria-invalid={state === "invalid" || undefined}
           aria-describedby={statusId}
@@ -135,7 +98,7 @@ export default function WaitlistForm({
                 : "text-muted",
         )}
       >
-        {joinedElsewhere ? "You're on the list. We'll email you when we launch." : message || hint}
+        {message || hint}
       </p>
     </div>
   );

@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { FAQ, COMPANY, EVENT } from "./data";
 import { LAUNCH_DATE_LABEL } from "@/lib/launch";
+import { OPENING_SCRIPT } from "@/lib/opening";
 import { LITE_SCRIPT } from "@/lib/lite";
 import PerfRoot from "@/components/site/PerfRoot";
 
@@ -15,6 +16,7 @@ const sans = localFont({
   src: [{ path: "./fonts/InstrumentSans.woff2", style: "normal", weight: "400 700" }],
   variable: "--f-sans",
   display: "swap",
+  preload: false,
 });
 const serif = localFont({
   src: [
@@ -23,9 +25,10 @@ const serif = localFont({
   ],
   variable: "--f-serif",
   display: "swap",
+  preload: false,
 });
 
-// The site's own face since the paper-cut redesign: Archivo, with its width
+// The face of every page but the home page: Archivo, with its width
 // axis (62–125%) — small text at normal width, everything loud at 125.
 // Self-hosted (SIL Open Font License, see fonts/OFL-Archivo.txt).
 const archivo = localFont({
@@ -35,15 +38,17 @@ const archivo = localFont({
   ],
   variable: "--f-archivo",
   display: "swap",
+  // the home page is set in Inter (components/home/fonts.ts) and shouldn't fetch this
+  preload: false,
   declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
 const SITE_URL = "https://invytt.com";
-const OG_IMAGE = "/og-image.png";
+const OG_IMAGE = "/og-splash.jpg";
 const LOGO = "/icon-512.png";
 
 const TITLE = "Invytt — Every good plan starts with an invite";
-const DESCRIPTION = `Invytt is the app for hosting in India. Send invites, collect RSVPs (even over WhatsApp), let AI size your food and supplies, split the cost, and run the party with live games and a companion in the chat. Launching ${LAUNCH_DATE_LABEL}.`;
+const DESCRIPTION = `Invytt is the app for hosting in India. Send invites, collect RSVPs from one link, let AI size your food and supplies, split the cost, and run the party with live games and a companion in the chat. Launching ${LAUNCH_DATE_LABEL}.`;
 const SHORT =
   "Invites, RSVPs, AI supply planning, cost-splitting and live party games, all in one app. You bring the people, Invytt brings the rest.";
 
@@ -62,7 +67,7 @@ export const metadata: Metadata = {
     "party planning app India",
     "online invitations",
     "RSVP tracking",
-    "WhatsApp RSVP",
+    "RSVP without an app",
     "AI party supply planner",
     "split party costs",
     "party games app",
@@ -90,7 +95,7 @@ export const metadata: Metadata = {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "The silver Invytt wordmark beside an invitation to a rooftop dinner, with the line: Every good plan starts with an invite",
+        alt: "Friends laughing on a rooftop at night, with the line: Every good plan starts with an invite",
       },
     ],
   },
@@ -123,7 +128,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1F0B0C",
+  themeColor: "#0a0a0a",
   width: "device-width",
   initialScale: 1,
 };
@@ -196,6 +201,8 @@ export default function RootLayout({
       <head>
         {/* lite mode for slow connections, Data Saver and low-memory phones */}
         <script dangerouslySetInnerHTML={{ __html: LITE_SCRIPT }} />
+        {/* the home page's opening: marked before first paint, so nothing flashes */}
+        <script dangerouslySetInnerHTML={{ __html: OPENING_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

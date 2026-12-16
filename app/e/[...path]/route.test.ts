@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   eventPageCacheControl,
+  proxyRequestHeaders,
   proxyResponseHeaders,
   rewriteEventMetadataUrls,
   upstreamPathForEventShare,
@@ -31,6 +32,29 @@ describe("event share preview metadata", () => {
     expect(result).toContain('content="https://invytt.com/e/abc123/og"');
     expect(result).toContain('href="https://invytt.com/e/abc123"');
     expect(result).not.toContain("supabase.com/functions/v1/public-event/abc123");
+  });
+});
+
+describe("event share proxy request headers", () => {
+  it("passes on the guest's own IP so rate limits are per guest", () => {
+    const headers = proxyRequestHeaders(new Headers({
+      "content-type": "application/json",
+      "x-forwarded-for": "203.0.113.7, 10.0.0.2",
+      cookie: "private=1",
+    }));
+
+    expect(headers.get("x-forwarded-for")).toBe("203.0.113.7");
+    expect(headers.get("content-type")).toBe("application/json");
+    expect(headers.get("x-invytt-share-proxy")).toBe("1");
+    expect(headers.get("cookie")).toBeNull();
+  });
+
+  it("falls back to x-real-ip, and sends no address when there is none", () => {
+    expect(
+      proxyRequestHeaders(new Headers({ "x-real-ip": "203.0.113.8" }))
+        .get("x-forwarded-for"),
+    ).toBe("203.0.113.8");
+    expect(proxyRequestHeaders(new Headers()).has("x-forwarded-for")).toBe(false);
   });
 });
 

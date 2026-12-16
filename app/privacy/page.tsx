@@ -21,12 +21,12 @@ export default function PrivacyPage() {
       <p>Invytt is based in India. Your information may be processed in India and other countries where our service providers operate.</p>
 
       <h2>1. Who we are</h2>
-      <dl className="my-7 grid gap-4 sm:grid-cols-[max-content_1fr] sm:gap-x-6 sm:gap-y-3">
-        <dt className="font-medium text-black">Data Controller / Fiduciary</dt>
+      <dl>
+        <dt>Data Controller / Fiduciary</dt>
         <dd>INVYTT PRIVATE LIMITED</dd>
-        <dt className="font-medium text-black">Registered address</dt>
+        <dt>Registered address</dt>
         <dd>PLOT NO-M-118, BARAMUNDA H.B COLONY, Baramunda Colony, Bhubaneswar, Khorda- 751003, Orissa</dd>
-        <dt className="font-medium text-black">Contact / Grievance Officer</dt>
+        <dt>Contact / Grievance Officer</dt>
         <dd><a href="mailto:support@invytt.com">support@invytt.com</a></dd>
       </dl>
 
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
         <li><strong>Calendar:</strong> only if you turn on Calendar sync. We look up your calendars to find or create an Invytt calendar and add your plans to it. We do not read your other calendar entries.</li>
       </ul>
       <h3>2.5 Third parties</h3>
-      <p>Google Places and Mapbox provide place search and maps. GIPHY provides GIF and sticker search. Apple&apos;s iTunes Search provides song search and previews when you add a song to an event. Each may process your search terms under its own policy.</p>
+      <p>Google Maps and Google Places provide maps and place search. GIPHY provides GIF and sticker search. Apple&apos;s iTunes Search provides song search and previews when you add a song to an event. Each may process your search terms under its own policy.</p>
 
       <h2>3. How we use your information</h2>
       <ul>
@@ -83,7 +83,7 @@ export default function PrivacyPage() {
         <li><strong>MSG91 and WhatsApp Business:</strong> sign-in codes, codes for guests who RSVP by link, and RSVP updates.</li>
         <li><strong>AutoSend:</strong> email verification codes and waitlist emails.</li>
         <li><strong>Google Firebase:</strong> push notifications (Cloud Messaging) and crash reports (Crashlytics).</li>
-        <li><strong>Google Places and Mapbox:</strong> place search, maps, and location display.</li>
+        <li><strong>Google Maps and Google Places:</strong> place search, maps, and location display.</li>
         <li><strong>GIPHY:</strong> GIF and sticker search and delivery.</li>
         <li><strong>OpenAI:</strong> event coach suggestions, and safety checks on uploaded images. We do not use uploaded chat or event images to train our own models.</li>
         <li><strong>Apple:</strong> song search and previews (iTunes Search), and an additional photo safety check on supported devices; for that check the photo is not sent to Apple or to us.</li>
@@ -126,12 +126,12 @@ export default function PrivacyPage() {
       <p>We may update this Policy. The current version is published at <strong>https://invytt.com/privacy</strong> and linked from the App. We update the “Last updated” date and provide additional notice for material changes.</p>
 
       <h2>13. Contact us</h2>
-      <dl className="my-7 grid gap-4 sm:grid-cols-[max-content_1fr] sm:gap-x-6 sm:gap-y-3">
-        <dt className="font-medium text-black">Company</dt>
+      <dl>
+        <dt>Company</dt>
         <dd>INVYTT PRIVATE LIMITED</dd>
-        <dt className="font-medium text-black">Email</dt>
+        <dt>Email</dt>
         <dd><a href="mailto:support@invytt.com">support@invytt.com</a></dd>
-        <dt className="font-medium text-black">Address</dt>
+        <dt>Address</dt>
         <dd>PLOT NO-M-118, BARAMUNDA H.B COLONY, Baramunda Colony, Bhubaneswar, Khorda- 751003, Orissa</dd>
       </dl>
       <p>Under the India DPDP Act, you may also lodge a complaint with the Data Protection Board of India if unsatisfied with our response.</p>

@@ -45,6 +45,8 @@ export const SPEAKERS: Speaker[] = [
 export type FaqItem = { q: string; a: string };
 export type FaqGroup = { id: string; label: string; tint: string; items: FaqItem[] };
 
+// Every answer here is checked against what the app does in V1. Not in it yet,
+// so not promised: replying over WhatsApp, plus-ones, payments, vendors.
 export const FAQ_GROUPS: FaqGroup[] = [
   {
     id: "basics",
@@ -53,19 +55,19 @@ export const FAQ_GROUPS: FaqGroup[] = [
     items: [
       {
         q: "What is Invytt?",
-        a: "An app for hosting anything from a dinner for six to Diwali for thirty. You create the event, invite people, plan the supplies, split the cost and run the party itself from one place.",
+        a: "An app for hosting anything from a dinner for six to Diwali for thirty. Send the invite, see who's coming, plan the supplies, split the bills and run the night, all in one place.",
       },
       {
         q: "How is it different from group chats and spreadsheets?",
-        a: "Everything lives in one place and talks to each other. Your guest count feeds your inventory estimate, which feeds your budget, which connects to vendors and cost-splitting. No copy-pasting between ten tools.",
+        a: "Everything is connected. Your guest count sizes the shopping list, the shopping list goes into the group pot, and the pot works out who owes what. No copying between ten tools.",
       },
       {
         q: "How much does it cost?",
-        a: "Invytt is free to start. Join the waitlist and we'll tell you everything that's included when we launch.",
+        a: "Nothing. This first version is completely free, and we never ask for card or bank details.",
       },
       {
         q: "When and where are you launching?",
-        a: `We're launching in India on ${LAUNCH_DATE_LABEL}. The countdown at the top of this page is ticking towards it.`,
+        a: `In India, on ${LAUNCH_DATE_LABEL}.`,
       },
       {
         q: "Which phones does it work on?",
@@ -83,20 +85,20 @@ export const FAQ_GROUPS: FaqGroup[] = [
         a: "A few minutes. Name it, set the date and place, pick an invite style, and share the link.",
       },
       {
-        q: "What do the invites look like?",
-        a: "There are ten styles to choose from: Poster, Ticket, Invitation, Editorial, Bento, Zine, Receipt, Thread, Calendar and Record. Pick one and make it yours.",
+        q: "What can I change on the invite?",
+        a: "Nearly everything: the cover photo, the style, the lettering of the title and your own words. You can even add a song from Spotify.",
       },
       {
-        q: "How does the AI inventory estimator work?",
-        a: "It scales food, drink, and supply quantities to your confirmed guest count, then gives per item cost estimates so you stay on budget.",
+        q: "Can I host private and public events?",
+        a: "Both. Private events are only for the people you invite. Public ones show up in Explore for others to join, and joining is free.",
+      },
+      {
+        q: "How does Invytt know how much to buy?",
+        a: "It suggests items for your kind of event, with quantities for your guest count and a rough price for each. You choose what goes on the list and tick things off as you get them.",
       },
       {
         q: "Can I plan with co-hosts?",
-        a: "Yes. Share the tasks, timeline and budget with your co-hosts and plan the event together.",
-      },
-      {
-        q: "Can guests bring a +1?",
-        a: "Yes. +1s are part of your guest list, so your headcount and supply estimates count them too.",
+        a: "Yes. Make any guest a co-host when you invite people, and they can manage the guest list, the supplies and the reminders with you.",
       },
     ],
   },
@@ -107,19 +109,23 @@ export const FAQ_GROUPS: FaqGroup[] = [
     items: [
       {
         q: "Do my guests need to download the app to RSVP?",
-        a: "No. Share one link, or let guests RSVP directly over WhatsApp no app required.",
-      },
-      {
-        q: "What do guests see when they open the link?",
-        a: "A web page with your invite, the date, the place and who's hosting, plus Going, Maybe and Can't buttons.",
+        a: "No. You share one link, and they reply from any browser. No app, no account, no password.",
       },
       {
         q: "How does replying from the link work?",
-        a: "Guests pick Going, Maybe or Can't and confirm their phone number with a one-time code. No account, no password.",
+        a: "They see your invite with the date, the place and who's hosting, pick Going, Maybe or Can't, and confirm their number with a code sent on WhatsApp.",
+      },
+      {
+        q: "What if someone hasn't replied?",
+        a: "You can see who's still pending, and one tap reminds everyone you invited in the app who hasn't answered yet.",
+      },
+      {
+        q: "Can I keep my address private?",
+        a: "Yes. You can hide the location from people who join by link, and hide your guest list too.",
       },
       {
         q: "What if a guest is already on Invytt?",
-        a: "The link spots it and sends them to the app to reply, so their RSVP stays with their account.",
+        a: "They can reply in the app or from the link. Once they confirm their number, the RSVP is linked to their account.",
       },
     ],
   },
@@ -130,61 +136,46 @@ export const FAQ_GROUPS: FaqGroup[] = [
     items: [
       {
         q: "What happens when the event goes live?",
-        a: "The event chat gets a companion and a games room. The host companion helps you run the night; guests get a party companion of their own.",
+        a: "Two things open up inside the event: a live companion to chat with, and a games room. Guests and hosts each get their own companion.",
+      },
+      {
+        q: "What does the companion do?",
+        a: "It helps people mingle. Guests can ask who to talk to or for an icebreaker. Hosts can ask how to get people talking, or for a quick group activity.",
       },
       {
         q: "What games are there, and who can start one?",
-        a: "Eight: Find your match, Guest bingo, Pair-up roulette, Two truths and a lie, Who's most likely, Hot takes, Quick trivia and Tap race. Anyone who's going can start one, host or guest, and everyone plays from their own phone.",
+        a: "Eight: Find your match, Guest bingo, Pair-up roulette, Two truths and a lie, Who's most likely, Hot takes, Quick trivia and Tap race. Anyone who's going can start one, and everyone plays from their own phone.",
       },
       {
-        q: "Are game scores saved?",
-        a: "No. The games are for the night: they live while the party does and nothing is kept afterwards.",
+        q: "How do I remember who I met?",
+        a: "Scan the QR code on the back of their profile card. The meet shows on both your profiles, with the event you met at.",
       },
       {
-        q: "How does meeting someone by QR work?",
-        a: "Every profile has a code. Point a phone camera at it and you're connected, with the party you met at remembered for you.",
+        q: "Where do all the photos go?",
+        a: "Into the event's photo dump. Everyone there can add theirs, and save the ones they like to their phone.",
       },
     ],
   },
   {
     id: "money",
-    label: "Money & vendors",
+    label: "Money",
     tint: "#F6C1D0",
     items: [
       {
         q: "Can I split costs with my guests?",
-        a: "Yes. Collect contributions and split costs among guests right inside the event no more midnight UPI requests.",
+        a: "Yes. Add what was spent and who paid, then split it equally or between the people you pick.",
       },
       {
-        q: "How do I see who has paid?",
-        a: "The group pot shows the total, each person's share, and who has paid and who hasn't yet.",
+        q: "How do I see who still owes?",
+        a: "The group pot shows the total, each person's share and who owes whom. Mark a payment as settled and their balance goes to zero.",
       },
       {
-        q: "What kind of vendors can I book?",
-        a: "Caterers, decorators, photographers, bartenders, DJs, and more with profiles, pricing, availability, and verified reviews.",
+        q: "Does the money go through Invytt?",
+        a: "No. The pot only does the maths. You pay each other however you usually do, by UPI or cash.",
       },
       {
-        q: "Is the vendor marketplace available at launch?",
-        a: "It's coming soon. Early-access hosts get priority access to vetted vendors and an early-bird discount on bookings when it opens.",
-      },
-    ],
-  },
-  {
-    id: "early",
-    label: "Early access",
-    tint: "#BFDDFB",
-    items: [
-      {
-        q: "What do I get for joining the waitlist?",
-        a: "A founding-host badge, an early-bird discount on vendor bookings, priority access to vetted vendors, and exclusive invites to Invytt events.",
-      },
-      {
-        q: "Will you email me a lot?",
-        a: "No. A welcome email when you join, and one more when we launch. No spam.",
-      },
-      {
-        q: "I still have a question.",
-        a: "Write to us at support@invytt.com and we'll get back to you.",
+        q: "Can I book vendors in the app?",
+        a: "Not yet. Caterers, decorators, DJs and more are coming soon.",
       },
     ],
   },
@@ -206,7 +197,7 @@ export const PILLARS: Pillar[] = [
   {
     n: "01",
     title: "Guest RSVP Management",
-    body: "Invites, guest lists, +1s, WhatsApp RSVPs, reminders, and cost-splitting, all in one dashboard.",
+    body: "Invites, guest lists, RSVPs, reminders, and cost-splitting, all in one dashboard.",
     tint: "#CDBEF7",
     screen: "rsvp",
   },
@@ -262,7 +253,7 @@ export const STEPS: Step[] = [
   {
     n: "2",
     title: "Invite & coordinate",
-    body: "Share one link, track RSVPs (even over WhatsApp), and manage +1s.",
+    body: "Share one link, track RSVPs, and remind whoever hasn't replied.",
     tint: "#CDBEF7",
     screen: "share",
   },
@@ -314,76 +305,6 @@ export const TOOLS = [
   "Vendor calls",
   "Reminders",
   "Photo album",
-];
-
-// ── What's coming after launch (the /coming-soon page) ────────────────────────
-// Everything here is built into the app but held back from the first release.
-// Copy follows the app's own wording where it has some.
-export type SoonFeature = {
-  id: string;
-  group: "Marketplace" | "For hosts";
-  title: string;
-  line: string;
-  points: string[];
-  tint: string;
-  screen: "shop" | "services" | "venues" | "agency" | "tickets" | "bookings";
-};
-
-export const SOON: SoonFeature[] = [
-  {
-    id: "shop",
-    group: "Marketplace",
-    title: "Shop",
-    line: "Cakes, flowers, decor, gifts and everything in between.",
-    points: ["Cakes, flowers, decor and gifts", "Cart and checkout in the app", "Reviews on every vendor"],
-    tint: "#FFD6A5",
-    screen: "shop",
-  },
-  {
-    id: "services",
-    group: "Marketplace",
-    title: "Book a service",
-    line: "Photographers, caterers, decorators and more.",
-    points: ["Profiles and pricing", "Availability", "Verified reviews"],
-    tint: "#BFDDFB",
-    screen: "services",
-  },
-  {
-    id: "venues",
-    group: "Marketplace",
-    title: "Book venues",
-    line: "Rooftops, banquets, resorts and party halls.",
-    points: ["Rooftops and banquets", "Resorts and party halls", "Landing city by city"],
-    tint: "#CDBEF7",
-    screen: "venues",
-  },
-  {
-    id: "agency",
-    group: "Marketplace",
-    title: "Invytt Agency",
-    line: "End-to-end event management by Invytt: concept, vendors, decor and coordination. We handle it all.",
-    points: ["Concept", "Vendors", "Decor", "Coordination"],
-    tint: "#FF9A5C",
-    screen: "agency",
-  },
-  {
-    id: "tickets",
-    group: "For hosts",
-    title: "Ticketed events",
-    line: "Sell tickets to your public events, with tiers and payouts to you.",
-    points: ["Early Bird, General and VIP tiers", "Guests buy in the app", "Payouts to you"],
-    tint: "#F6C1D0",
-    screen: "tickets",
-  },
-  {
-    id: "bookings",
-    group: "For hosts",
-    title: "Bookings & payments",
-    line: "Your bookings, tickets, payment methods and addresses, kept in your profile.",
-    points: ["My bookings", "Ticket manager", "Saved payment methods and addresses"],
-    tint: "#8FD9B6",
-    screen: "bookings",
-  },
 ];
 
 // ── Guests who don't mingle, and the icebreakers that fix it ──────────────────

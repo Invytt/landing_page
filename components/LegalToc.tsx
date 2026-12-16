@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import Fold from "@/components/home/Fold";
 
 type Item = { id: string; text: string };
 
@@ -17,7 +17,7 @@ const slug = (t: string) =>
  * current section highlighted as you read. Sticky beside the text on wide
  * screens, a fold-out list on phones.
  */
-export default function LegalToc({ tint }: { tint: string }) {
+export default function LegalToc() {
   const [items, setItems] = useState<Item[]>([]);
   const [active, setActive] = useState<string | null>(null);
 
@@ -54,47 +54,31 @@ export default function LegalToc({ tint }: { tint: string }) {
     };
   }, []);
 
-  if (!items.length) return <div className="hidden lg:block" />;
+  // the headings had no names until now: go to the one the address asked for
+  useEffect(() => {
+    if (items.length && window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }, [items]);
+
+  if (!items.length) return <div className="iv-toc" />;
 
   const links = (
-    <ol className="space-y-1">
-      {items.map((it) => {
-        const on = it.id === active;
-        return (
-          <li key={it.id}>
-            <a
-              href={`#${it.id}`}
-              aria-current={on ? "location" : undefined}
-              className={`block rounded-xl border-2 px-3 py-2 text-[15px] font-medium leading-snug transition-colors ${
-                on ? "border-ink text-ink " : "border-transparent text-muted hover:text-ink"
-              }`}
-              style={on ? { background: tint } : undefined}
-            >
-              {it.text}
-            </a>
-          </li>
-        );
-      })}
+    <ol>
+      {items.map((it) => (
+        <li key={it.id}>
+          <a href={`#${it.id}`} aria-current={it.id === active ? "location" : undefined}>
+            {it.text}
+          </a>
+        </li>
+      ))}
     </ol>
   );
 
   return (
-    <>
+    <div className="iv-toc">
       {/* phones and tablets */}
-      <details className="stk group rounded-[22px] bg-white p-4 lg:hidden">
-        <summary className="flex cursor-pointer list-none items-center justify-between text-base font-medium text-ink">
-          On this page
-          <ChevronDown size={20} strokeWidth={2.6} className="transition-transform group-open:rotate-180" />
-        </summary>
-        <div className="mt-3">{links}</div>
-      </details>
+      <Fold head="On this page">{links}</Fold>
       {/* wide screens */}
-      <aside className="hidden lg:block">
-        <nav aria-label="On this page" className="no-scrollbar sticky top-36 max-h-[calc(100vh-11rem)] overflow-y-auto pb-2 pr-1">
-          <p className="eyebrow mb-3 text-coral">On this page</p>
-          {links}
-        </nav>
-      </aside>
-    </>
+      <nav aria-label="On this page">{links}</nav>
+    </div>
   );
 }

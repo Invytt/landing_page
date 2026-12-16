@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import {
   isEventShareAction,
   eventPageCacheControl,
+  proxyRequestHeaders,
   proxyResponseHeaders,
   rewriteEventMetadataUrls,
   upstreamPathForEventShare,
@@ -33,14 +34,9 @@ async function proxy(request: NextRequest, path: string[]): Promise<Response> {
   const upstreamUrl = new URL(upstreamPathForEventShare(path), SUPABASE_ORIGIN);
   upstreamUrl.search = request.nextUrl.search;
 
-  const headers = new Headers();
-  headers.set("x-invytt-share-proxy", "1");
-  const contentType = request.headers.get("content-type");
-  if (contentType) headers.set("content-type", contentType);
-
   const upstream = await fetch(upstreamUrl, {
     method: request.method,
-    headers,
+    headers: proxyRequestHeaders(request.headers),
     body: request.method === "GET" || request.method === "HEAD"
       ? undefined
       : await request.arrayBuffer(),

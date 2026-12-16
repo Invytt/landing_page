@@ -143,7 +143,7 @@ describe("responsive layout", () => {
 });
 
 describe("FAQ topics", () => {
-  it("switches topic and keeps every original answer word for word", async () => {
+  it("switches topic, and promises nothing the app does not do yet", async () => {
     const { FAQ_GROUPS, FAQ } = await import("@/app/data");
     const { fireEvent } = await import("@testing-library/react");
     render(<FaqSection />);
@@ -151,36 +151,10 @@ describe("FAQ topics", () => {
     const party = screen.getByRole("tab", { name: /at the party/i });
     fireEvent.click(party);
     expect(party).toHaveAttribute("aria-selected", "true");
-    const original = [
-      "How is it different from group chats and spreadsheets?",
-      "Do my guests need to download the app to RSVP?",
-      "How does the AI inventory estimator work?",
-      "Can I split costs with my guests?",
-      "What kind of vendors can I book?",
-    ];
-    for (const q of original) expect(FAQ.some((f) => f.q === q)).toBe(true);
-    expect(FAQ.find((f) => f.q === original[1])!.a).toBe(
-      "No. Share one link, or let guests RSVP directly over WhatsApp no app required.",
-    );
-  });
-});
-
-describe("coming soon page", () => {
-  it("lists every upcoming feature once, with no section links that only work on the home page", async () => {
-    const { SOON } = await import("@/app/data");
-    const { default: ForHosts } = await import("@/components/soon/ForHosts");
-    const { default: Nav } = await import("@/components/Nav");
-    expect(new Set(SOON.map((f) => f.id)).size).toBe(SOON.length);
-    render(<ForHosts />);
-    expect(SOON.map((f) => f.id)).not.toContain("globe");
-    expect(SOON.map((f) => f.id)).not.toContain("calendar");
-    for (const t of ["Ticketed events", "Bookings & payments"]) {
-      expect(screen.getByRole("heading", { name: t })).toBeInTheDocument();
-    }
-    const { container } = render(<Nav base="/" />);
-    for (const a of container.querySelectorAll("nav[aria-label='Primary'] a")) {
-      expect(a.getAttribute("href")).toMatch(/^\/#/);
-    }
+    expect(FAQ_GROUPS.some((g) => /early access/i.test(g.label))).toBe(false);
+    const all = FAQ.map((f) => `${f.q} ${f.a}`).join("\n");
+    expect(all).not.toMatch(/\+1|plus-one|waitlist|discount|verified reviews|RSVP directly over WhatsApp/i);
+    expect(FAQ.find((f) => /vendors/i.test(f.q))!.a).toMatch(/^Not yet/);
   });
 });
 

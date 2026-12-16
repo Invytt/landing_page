@@ -86,9 +86,3 @@ export const GuestWeb = later("guests", () => import("@/components/GuestWeb"));
 export const About = later("about", () => import("@/components/About"));
 export const FaqSection = later("faq", () => import("@/components/FAQ"));
 export const TicketCTA = later("tickets", () => import("@/components/TicketCTA"));
-
-/* coming soon */
-export const Marketplace = later("marketplace", () => import("@/components/soon/Marketplace"));
-export const Agency = later("agency", () => import("@/components/soon/Agency"));
-export const ForHosts = later("for-hosts", () => import("@/components/soon/ForHosts"));
-export const SoonCTA = later("notify", () => import("@/components/soon/SoonCTA"));

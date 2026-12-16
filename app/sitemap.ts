@@ -12,12 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${SITE_URL}/coming-soon`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
       url: `${SITE_URL}/privacy`,
       lastModified: now,
       changeFrequency: "monthly",
@@ -41,7 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.5,
     },
-    ...["problem", "features", "how-it-works"].map((id) => ({
+    ...["problem", "features", "how-it-works", "explore"].map((id) => ({
       url: `${SITE_URL}/#${id}`,
       lastModified: now,
       changeFrequency: "monthly" as const,

@@ -25,6 +25,8 @@ app/                  Next.js App Router
   m/[code]/           Meet links (profile QR) forwarded to Supabase
   .well-known/        App-link association files, forwarded to Supabase
   dev/screens/        Dev-only sheet of every app screen (404 in production)
+components/home/       The home page, in the app's look (Inter, black and the app's red):
+                       words in content.ts, styles in home.css, the splash films in Films.tsx
 components/            Page sections, in page order: Hero, Problem, Pillars,
                       Steps, InsideApp, PartyLive, GuestWeb, About, FAQ,
                       TicketCTA (waitlist), Footer
@@ -51,7 +53,9 @@ git clone https://github.com/Invytt/landing_page.git
 npm install
 ```
 
-> Note: the hero film `public/hero.mp4` is the app's lit-windows splash video (720p, no audio, about 1 MB). Re-encode any replacement the same way (e.g. `ffmpeg -i in.mp4 -vf scale=720:-2 -c:v libx264 -crf 28 -an -movflags +faststart public/hero.mp4`) and replace `public/hero-poster.jpg` with its first frame.
+> Note: the home page opens on the app's two splash films, `public/films/party` and `friends`: 1600x900 for wide screens, a 720x1024 crop (`-phone`) for phones, H.264, silent, each with its first frame as a `.webp`. Replace a film and its still together.
+
+> Note: the previous home page's film `public/hero.mp4` is the app's lit-windows splash video (720p, no audio, about 1 MB). Re-encode any replacement the same way (e.g. `ffmpeg -i in.mp4 -vf scale=720:-2 -c:v libx264 -crf 28 -an -movflags +faststart public/hero.mp4`) and replace `public/hero-poster.jpg` with its first frame.
 >
 > The screen on the hero's 3D phone is an image, `public/app/hero-screen.png`. To refresh it after changing `EventScreen`, run `npm run dev`, open `/dev/screens`, and capture the first screen (`#shot`) at 3x.
 

@@ -38,6 +38,22 @@ export function eventPageCacheControl(
   return EVENT_PAGE_CACHE_CONTROL;
 }
 
+/**
+ * Headers the proxy sends to the Event Function. The guest's own address goes
+ * along because the function limits OTP and RSVP requests per IP: without it
+ * every guest looks like this server and they all share one allowance.
+ * Vercel sets x-forwarded-for itself, so a visitor cannot forge it here.
+ */
+export function proxyRequestHeaders(incoming: Headers): Headers {
+  const headers = new Headers({ "x-invytt-share-proxy": "1" });
+  const contentType = incoming.get("content-type");
+  if (contentType) headers.set("content-type", contentType);
+  const clientIp = incoming.get("x-forwarded-for")?.split(",")[0].trim() ||
+    incoming.get("x-real-ip")?.trim();
+  if (clientIp) headers.set("x-forwarded-for", clientIp);
+  return headers;
+}
+
 /** Remove transport policies from the upstream API domain that do not apply to
  * the public website and would otherwise block its stylesheet and images. */
 export function proxyResponseHeaders(upstream: Headers): Headers {
