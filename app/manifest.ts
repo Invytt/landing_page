@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Invytt — Every good plan starts with an invite",
     short_name: "Invytt",
     description:
-      "Invites, RSVPs, AI supply planning, cost-splitting and live party games, all in one app. Built for the everyday host in India.",
+      "Invites, replies, split costs and party games. One app for the whole night.",
     start_url: "/",
     display: "standalone",
     background_color: "#0a0a0a",

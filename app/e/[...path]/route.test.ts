@@ -76,6 +76,36 @@ describe("event share page caching", () => {
       .toBe("public, s-maxage=60, stale-while-revalidate=300");
   });
 
+  it("keeps the usual window when the function sends its usual one", () => {
+    expect(eventPageCacheControl({
+      method: "GET",
+      path: ["abc123"],
+      status: 200,
+      upstream: "public, max-age=30, stale-while-revalidate=300",
+    })).toBe("public, s-maxage=60, stale-while-revalidate=300");
+  });
+
+  it("follows the function's shorter window near an event's start or end", () => {
+    expect(eventPageCacheControl({
+      method: "GET",
+      path: ["abc123"],
+      status: 200,
+      upstream: "public, max-age=30, stale-while-revalidate=210",
+    })).toBe("public, s-maxage=30, stale-while-revalidate=210");
+    expect(eventPageCacheControl({
+      method: "GET",
+      path: ["abc123"],
+      status: 200,
+      upstream: "public, max-age=10, stale-while-revalidate=0",
+    })).toBe("public, s-maxage=10, stale-while-revalidate=0");
+    expect(eventPageCacheControl({
+      method: "GET",
+      path: ["abc123"],
+      status: 200,
+      upstream: "public, max-age=0, stale-while-revalidate=0",
+    })).toBe("no-store");
+  });
+
   it("does not cache actions, non-page paths, or error responses", () => {
     expect(eventPageCacheControl({ method: "POST", path: ["abc123"], status: 200 }))
       .toBeNull();

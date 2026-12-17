@@ -20,6 +20,13 @@ export type EventPageCacheInput = {
   method: string;
   path: string[];
   status: number;
+  /** The Event Function's own Cache-Control for this page, if it sent one. */
+  upstream?: string | null;
+};
+
+const DIRECTIVE = (name: string, source: string): number | null => {
+  const match = new RegExp(`(?:^|[,\\s])${name}=(\\d+)`).exec(source);
+  return match ? Number(match[1]) : null;
 };
 
 /**
@@ -35,7 +42,17 @@ export function eventPageCacheControl(
     isEventShareAction(input.path) ||
     input.status !== 200
   ) return null;
-  return EVENT_PAGE_CACHE_CONTROL;
+  // Near an event's start or end the function shortens its window so that
+  // "Live now" and "ended" show on time. Follow it: the usual 60s + 5 min here
+  // kept a page rendered before the start on screen for minutes after it.
+  const upstream = input.upstream ?? "";
+  const maxAge = DIRECTIVE("max-age", upstream);
+  const stale = DIRECTIVE("stale-while-revalidate", upstream) ?? 0;
+  // Its usual window is 30s + 5 min; anything shorter is on purpose.
+  if (maxAge === null || maxAge + stale >= 330) return EVENT_PAGE_CACHE_CONTROL;
+  return maxAge === 0 && stale === 0
+    ? "no-store"
+    : `public, s-maxage=${maxAge}, stale-while-revalidate=${stale}`;
 }
 
 /**

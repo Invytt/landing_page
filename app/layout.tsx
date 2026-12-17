@@ -44,13 +44,18 @@ const archivo = localFont({
 });
 
 const SITE_URL = "https://invytt.com";
-const OG_IMAGE = "/og-splash.jpg";
+// The share card in the app's look (the line beside three invites). A JPEG, as
+// chat apps skip heavy preview images.
+const OG_IMAGE = "/og-image.jpg";
 const LOGO = "/icon-512.png";
 
 const TITLE = "Invytt — Every good plan starts with an invite";
-const DESCRIPTION = `Invytt is the app for hosting in India. Send invites, collect RSVPs from one link, let AI size your food and supplies, split the cost, and run the party with live games and a companion in the chat. Launching ${LAUNCH_DATE_LABEL}.`;
+// What the site says, in the order it says it: the invite, the replies, the
+// prep, the night, the morning after, and the city's public events.
+const DESCRIPTION = `Invytt is the app for hosting in India. Send an invite guests answer from one link, see who's really coming, plan supplies and split the cost, break the ice with party games, and keep everyone's photos after. Or find public events in your city. Launching ${LAUNCH_DATE_LABEL}.`;
+// The line on the share card (public/og-image.jpg), word for word.
 const SHORT =
-  "Invites, RSVPs, AI supply planning, cost-splitting and live party games, all in one app. You bring the people, Invytt brings the rest.";
+  "Invites, replies, split costs and party games. One app for the whole night.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -68,9 +73,13 @@ export const metadata: Metadata = {
     "online invitations",
     "RSVP tracking",
     "RSVP without an app",
-    "AI party supply planner",
+    "guest list app",
+    "party supplies list",
     "split party costs",
     "party games app",
+    "icebreaker games",
+    "event photo sharing",
+    "public events near me",
     "birthday party planning",
     "housewarming invite",
     "Diwali party planning",
@@ -95,7 +104,7 @@ export const metadata: Metadata = {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Friends laughing on a rooftop at night, with the line: Every good plan starts with an invite",
+        alt: "Invytt: Every good plan starts with an invite, beside three event invites from the app",
       },
     ],
   },

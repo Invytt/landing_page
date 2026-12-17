@@ -53,6 +53,7 @@ async function proxy(request: NextRequest, path: string[]): Promise<Response> {
         method: request.method,
         path,
         status: upstream.status,
+        upstream: upstream.headers.get("cache-control"),
       }) ?? "no-store",
     );
     return new Response(

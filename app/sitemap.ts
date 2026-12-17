@@ -29,12 +29,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.5,
     },
-    {
-      url: `${SITE_URL}/help`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
     ...["problem", "features", "how-it-works", "explore"].map((id) => ({
       url: `${SITE_URL}/#${id}`,
       lastModified: now,
